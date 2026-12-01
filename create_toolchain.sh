@@ -28,10 +28,10 @@ popd > /dev/null
 cp libc/libc.a $(xtensa-esp32s3-elf-gcc -print-file-name=libc.a)
 cp libc/dummy.o $(xtensa-esp32s3-elf-gcc -print-file-name=crt0.o)
 cp -r libc/inc/espos/ toolchain/xtensa-esp-elf/include/
+cp -r libc/inc/sys/ toolchain/xtensa-esp-elf/include/
 
-SPECSDIR=$(dirname $(xtensa-esp32s3-elf-gcc  -print-libgcc-file-name))
+SPECSDIR=$(realpath $(dirname $(xtensa-esp32s3-elf-gcc  -print-libgcc-file-name))/..)
 echo $SPECSDIR
-SPECSDIR=toolchain/lib/gcc/xtensa-esp-elf/15.2.0 #todo: programatically find this
 xtensa-esp32s3-elf-gcc -dumpspecs > specs
 awk 'found { $0 = "-q " $0; found = 0 } /\*link:/ { found = 1 } 1' specs > ${SPECSDIR}/specs
 

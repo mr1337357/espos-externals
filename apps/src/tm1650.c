@@ -6,7 +6,7 @@
 #include <sys/ioctl.h>
 //#include <linux/i2c.h>
 //#include <linux/i2c-dev.h>
-#include <i2c.h>
+#include <espos/i2c.h>
 
 #define TM1650_DISPLAY_BASE 0x34 // Address of the left-most digit 
 #define TM1650_DCTRL_BASE   0x24 // Address of the control register of the left-most digit
