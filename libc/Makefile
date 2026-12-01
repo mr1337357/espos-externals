@@ -4,8 +4,11 @@ OBJS=build/dirent.o build/env.o build/fcntl.o build/lib.o build/stdio.o build/st
 libc.a: $(OBJS)
 	$(AR) rcs libc.a $^
 
-$(OBJDIR)/%.o: $(SRC)/%.c
+$(OBJDIR)/%.o: $(SRC)/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -ffunction-sections -Iinc -c -o $@ $<
+
+$(OBJDIR):
+	mkdir -p $@
 
 .PHONY: clean
 
