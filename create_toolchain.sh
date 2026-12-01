@@ -1,0 +1,38 @@
+GCC=$(which xtensa-esp32s3-elf-gcc)
+
+if [ -z "${GCC}" ]
+then
+    echo "this script cannot find xtensa-esp32s3-elf-gcc. Perhaps run export.sh from ESP-IDF?"
+    exit 1
+fi
+
+GCC_LOC=$(dirname ${GCC})/..
+
+if [ -d "toolchain" ]
+then
+    rm -r toolchain
+fi
+mkdir toolchain
+
+cp -r ${GCC_LOC} toolchain
+
+. add_toolchain_to_path.sh
+
+pushd libc > /dev/null
+
+CC="xtensa-esp32s3-elf-gcc" CFLAGS="-nostdlib" make
+CC="xtensa-esp32s3-elf-gcc" CFLAGS="-nostdlib" make dummy.o
+
+popd > /dev/null
+
+cp libc/libc.a $(xtensa-esp32s3-elf-gcc -print-file-name=libc.a)
+cp libc/dummy.o $(xtensa-esp32s3-elf-gcc -print-file-name=crt0.o)
+cp -r libc/inc/espos/ toolchain/xtensa-esp-elf/include/
+
+SPECSDIR=$(dirname $(xtensa-esp32s3-elf-gcc  -print-libgcc-file-name))
+echo $SPECSDIR
+SPECSDIR=toolchain/lib/gcc/xtensa-esp-elf/15.2.0 #todo: programatically find this
+xtensa-esp32s3-elf-gcc -dumpspecs > specs
+awk 'found { $0 = "-q " $0; found = 0 } /\*link:/ { found = 1 } 1' specs > ${SPECSDIR}/specs
+
+#cp libc/libc.a toolchain/

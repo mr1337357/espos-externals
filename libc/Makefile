@@ -1,0 +1,16 @@
+SRC=src
+OBJDIR=build
+OBJS=build/dirent.o build/env.o build/fcntl.o build/lib.o build/stdio.o build/string.o build/unistd.o build/gpio.o build/stdlib.o build/i2c.o build/time.o
+libc.a: $(OBJS)
+	$(AR) rcs libc.a $^
+
+$(OBJDIR)/%.o: $(SRC)/%.c
+	$(CC) $(CFLAGS) $(CPPFLAGS) -ffunction-sections -Iinc -c -o $@ $<
+
+.PHONY: clean
+
+clean:
+	rm build/*.o *.a
+
+dummy.o:
+	$(CC) -x c -c /dev/null -o dummy.o

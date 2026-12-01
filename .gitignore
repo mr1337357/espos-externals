@@ -1,0 +1,4 @@
+toolchain/
+*.o
+specs
+*.a
