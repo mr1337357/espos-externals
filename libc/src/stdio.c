@@ -69,7 +69,7 @@ int fclose(FILE *stream)
     return 0;
 }
 
-int putchar(int c)
+int __attribute__((weak)) putchar(int c)
 {
     fwrite(&c, 1, 1, stdout);
     return c;
@@ -81,7 +81,7 @@ int fputs(const char *s, FILE *stream)
     return strlen(s);
 }
 
-int puts(const char *s)
+int __attribute__((weak)) puts(const char *s)
 {
     fwrite(s, 1, strlen(s), stdout);
     fwrite("\n", 1, 1, stdout);
@@ -193,7 +193,7 @@ int	sprintf(char *str, const char *format, ...)
     return strlen(format);
 }
 
-int	printf(const char *__restrict format, ...)
+int __attribute__((weak)) printf(const char *__restrict format, ...)
 {
     char buffer[1024];
     va_list args;

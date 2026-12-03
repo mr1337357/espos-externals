@@ -1,5 +1,5 @@
 COREUTILS=bin/sh bin/cat bin/echo bin/ls bin/pwd 
-IO_APPS=bin/ds1302 bin/tm1650
+IO_APPS=bin/ds1302 bin/tm1650 bin/gpio
 TEST=bin/hello_world
 SYS=bin/init
 
@@ -16,6 +16,8 @@ io_apps: $(IO_APPS)
 test: $(test)
 
 sys: $(SYS)
+
+all: coreutils io_apps test sys
 
 $(BINDIR):
 	mkdir -p $@

@@ -4,7 +4,7 @@
 
 #include "espos/lib.h"
 
-char **__environ;
+char **__environ = 0;
 
 //returns the relevant entry in __environ
 int ggetenv(const char *key)
@@ -30,7 +30,7 @@ int ggetenv(const char *key)
     return -1;
 }
 
-char *getenv (const char *__string)
+char *getenv(const char *__string)
 {
     char *res;
     int index = ggetenv(__string);
@@ -87,5 +87,16 @@ int setenv(const char *name, const char *value, int overwrite)
 
 int unsetenv(const char *name)
 {
+    int index = ggetenv(name);
+    if(index < 0)
+    {
+        return -1;
+    }
+    free(__environ[index]);
+    for(;__environ[index];index++)
+    {
+        __environ[index] = __environ[index+1];
+    }
+    __environ=realloc(__environ,sizeof(char *) * index);
     return -1;
 }

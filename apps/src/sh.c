@@ -222,10 +222,25 @@ int main(int argc, char **argv)
     int readlen;
     char cmd[256];
     char inchar;
+    if(argc > 1)
+    {
+        int script = open(argv[1],O_RDONLY);
+        {
+            if(script < 0)
+            {
+                printf("failed to open script %s\n",argv[1]);
+                return 1;
+            }
+            dup2(script,0);
+        }
+    }
     while(1)
     {
         cmdoffset = 0;
-        printf("sh> ");
+        if(argc==1)
+        {
+            printf("sh> ");
+        }
         while(1)
         {
             readlen = read(0, &inchar, 1);
@@ -233,6 +248,10 @@ int main(int argc, char **argv)
             {
                 printf("read error\n");
                 return 1;
+            }
+            else if(readlen == 0)
+            {
+                return 0;
             }
             else
             {
