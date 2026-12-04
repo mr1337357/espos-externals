@@ -2,12 +2,12 @@
 
 int main(int argc, char **argv)
 {
-    int i;
-    for(i=1;i<argc;i++)
-    {
-        printf(argv[i]);
-        printf(" ");
-    }
-    printf("\n");
-    return 0;
+   int i;
+   for(i=1;i<argc;i++)
+   {
+      printf(argv[i]);
+      printf(" ");
+   }
+   printf("\n");
+   return 0;
 }
