@@ -136,3 +136,8 @@ int ioctl(int fd, int op, ...)
     va_end(vp);
     return rv;
 }
+
+int mkdir(const char *path, mode_t mode)
+{
+    return do_syscall(SYSCALL_MKDIR, (char *)path);
+}

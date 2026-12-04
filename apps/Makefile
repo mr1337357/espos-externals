@@ -1,7 +1,7 @@
 COREUTILS=bin/sh bin/cat bin/echo bin/ls bin/pwd 
 IO_APPS=bin/ds1302 bin/tm1650 bin/gpio
 TEST=bin/hello_world
-SYS=bin/init
+SYS=bin/init bin/filesend
 
 SRC=src
 BINDIR=bin

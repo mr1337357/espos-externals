@@ -109,6 +109,7 @@ uint8_t read_byte()
 
 uint8_t bcd2int(uint8_t bcd)
 {
+    return bcd;
     uint8_t out = 10 * (bcd>>4) | (bcd&0x0F);
     return out;
 }

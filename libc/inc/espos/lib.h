@@ -19,6 +19,7 @@
 #define SYSCALL_GETTIMEOFDAY 15
 #define SYSCALL_SETTIMEOFDAY 16
 #define SYSCALL_SELECT 17
+#define SYSCALL_MKDIR 18
 
 extern int (*do_syscall)(int callnum, void *arg);
 

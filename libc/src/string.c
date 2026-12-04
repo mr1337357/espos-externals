@@ -19,7 +19,7 @@ void *mempcpy(void *restrict dest, const void *restrict src, size_t n)
     return dstp;
 }
 
-void *memcpy (void *restrict dest, const void *restrict src, size_t len)
+void *memcpy(void *restrict dest, const void *restrict src, size_t len)
 {
     int i;
     unsigned char *dstp = dest;
@@ -29,6 +29,58 @@ void *memcpy (void *restrict dest, const void *restrict src, size_t len)
         dstp[i] = srcp[i];
     }
     return dest;
+}
+
+void *memset(void *a, int c, size_t n)
+{
+    int i;
+    unsigned char *pa = (unsigned char *)a;
+    for(i=0;i<n;i++)
+    {
+        pa[i] = c;
+    }
+    return a;
+}
+
+void *memmove(void *dest, const void *src, size_t n)
+{
+    int i;
+    unsigned char *dp;
+    unsigned char *sp;
+    if(sp > dp)
+    {
+        for(i=0;i<n;i++)
+        {
+            dp[i] = sp[i];
+        }
+    }
+    else
+    {
+        for(i=n-1;i>=0;i--)
+        {
+            dp[i] = sp[i];
+        }
+    }
+    return dest;
+}
+
+int memcmp(const void *s1, const void *s2, size_t n)
+{
+    int i;
+    const unsigned char *s1p = s1;
+    const unsigned char *s2p = s2;
+    for(i=0;i<n;i++)
+    {
+        if(s1p[i] < s2p[i])
+        {
+            return -1;
+        }
+        if(s1p[i] > s2p[i])
+        {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 char *stpcpy(char *restrict dst, const char *restrict src)
