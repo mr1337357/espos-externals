@@ -38,9 +38,16 @@ int getopt(int argc, char * const argv[], const char *optstring)
    {
       if(argv[optind][1] == optstring[i])
       {
+         optopt = argv[optind][1];
+         if(optstring[i+1] == ':')
+         {
+            optind++;
+            optarg = argv[optind];
+         }
          optind++;
-         return argv[optind-1][1];
+         return optopt;
       }
    }
+   optopt = argv[optind][1];
    return '?';
 }
