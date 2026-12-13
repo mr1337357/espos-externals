@@ -143,3 +143,39 @@ char *strchr(const char *s, int c)
    }
    return 0;
 }
+
+char *strtok(char *input, const char *delim)
+{
+   static char *mem;
+   char *temp;
+   if(input)
+   {
+      mem = input;
+   }
+   if(mem == 0)
+   {
+      return 0;
+   }
+   temp = mem;
+   while(strchr(delim,*temp))
+   {
+      temp++;
+   }
+   if(*temp == 0)
+   {
+      return 0;
+   }
+   mem = temp;
+   while(!strchr(delim,*mem))
+   {
+      if(*mem == 0)
+      {
+         mem = 0;
+         return temp;
+      }
+      mem++;
+   }
+   *mem = 0;
+   mem++;
+   return temp;
+}

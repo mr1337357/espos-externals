@@ -29,7 +29,7 @@ cp libc/libc.a $(xtensa-esp32s3-elf-gcc -print-file-name=libc.a)
 cp libc/dummy.o $(xtensa-esp32s3-elf-gcc -print-file-name=crt0.o)
 cp -r libc/inc/espos/ toolchain/xtensa-esp-elf/include/
 cp -r libc/inc/sys/ toolchain/xtensa-esp-elf/include/
-cp libc/inc/poll.h toolchain/xtensa-esp-elf/include/
+cp libc/inc/*.h toolchain/xtensa-esp-elf/include/
 
 SPECSDIR=$(realpath $(dirname $(xtensa-esp32s3-elf-gcc  -print-libgcc-file-name))/..)
 echo $SPECSDIR

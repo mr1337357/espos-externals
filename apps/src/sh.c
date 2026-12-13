@@ -79,46 +79,13 @@ sh_builtin builtins[] =
 
 #define NUM_BUILTINS (sizeof(builtins)/sizeof(builtins[0]))
 
-char *strtoke(char *input, char *delim)
-{
-   static char *mem;
-   char *temp;
-   if(input)
-   {
-      mem = input;
-   }
-   if(mem == 0)
-   {
-      return 0;
-   }
-   temp = mem;
-   //we're going to ignore delim cause I'm lazy
-   while(*temp == ' ')
-   {
-      temp++;
-   }
-   if(*temp == 0)
-   {
-      return 0;
-   }
-   mem = temp;
-   while(*mem != ' ')
-   {
-      if(*mem == 0)
-      {
-         mem = 0;
-         return temp;
-      }
-      mem++;
-   }
-   *mem = 0;
-   mem++;
-   return temp;
-}
-
 int handle_builtins(char **cmd)
 {
    int i;
+   if(cmd[0] == 0)
+   {
+      return 0;
+   }
    for(i=0;i<NUM_BUILTINS;i++)
    {
       if(!strcmp(cmd[0],builtins[i].name))
@@ -198,18 +165,59 @@ int run_program(char **cmd)
 
 void handle_command(char *cmd)
 {
-   char *temp;
+   int i;
    int numtokens = 0;
    char *tokens[10];
-   for(temp = strtoke(cmd," "); temp; temp = strtoke(0," "))
+   for(i=0;cmd[i];)
    {
+      if(strchr(" \"\n\t",cmd[i]))
+      {
+         switch(cmd[i])
+         {
+            case '\n':
+               break;
+            case '\t':
+            case ' ':
+               i++;
+               continue;
+            case '"':
+               i++;
+               tokens[numtokens++] = &cmd[i];
+               while(cmd[i] && cmd[i] != '"')
+               {
+                  i++;
+               }
+               if(cmd[i] == '"')
+               {
+                  cmd[i++] = 0;
+               }
+               break;
+         }
+      }
+      else
+      {
+         tokens[numtokens++] = &cmd[i];
+         while(cmd[i] && !strchr(" \t\n",cmd[i]))
+         {
+            i++;
+         }
+         if(!cmd[i])
+         {
+            break;
+         }
+         cmd[i++] = 0;
+      }
       if(numtokens >= 9)
       {
          break;
       }
-      tokens[numtokens++] = temp;
    }
    tokens[numtokens] = 0;
+   for(i=0;i<numtokens;i++)
+   {
+      printf("(%s) ",tokens[i]);
+   }
+   printf("\n");
    if(!handle_builtins(tokens))
    {
       run_program(tokens);

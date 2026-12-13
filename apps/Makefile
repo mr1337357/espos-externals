@@ -1,5 +1,5 @@
 COREUTILS=bin/sh bin/cat bin/echo bin/ls bin/pwd 
-IO_APPS=bin/ds1302 bin/tm1650 bin/gpio
+IO_APPS=bin/ds1302 bin/tm1650 bin/gpio bin/wifiutil bin/nc
 TEST=bin/hello_world
 SYS=bin/init bin/filesend
 
