@@ -102,6 +102,8 @@
 #define AF_MCTP		PF_MCTP
 #define AF_MAX		PF_MAX
 
+typedef int socklen_t;
+
 /* Types of sockets.  */
 enum __socket_type
 {
@@ -140,5 +142,23 @@ int socket(int domain, int type, int protocol);
 
 int setsockopt(int socket, int level, int option_name, const void *option_value, socklen_t option_len);
 
+int getsockopt(int socket, int level, int option_name, void *restrict option_value, socklen_t *restrict option_len);
+
 int bind(int socket, const struct sockaddr *address, socklen_t address_len);
+
+int listen(int socket, int backlog);
+
+int accept(int socket, struct sockaddr *restrict address, socklen_t *restrict address_len);
+
+int connect(int socket, const struct sockaddr *address, socklen_t address_len);
+
+ssize_t send(int sockfd, const void *buf, size_t size, int flags);
+
+ssize_t sendto(int sockfd, const void *buf, size_t size, int flags, const struct sockaddr *dest_addr, socklen_t addrlen);
+
+ssize_t sendmsg(int sockfd, const struct msghdr *msg, int flags);
+
+ssize_t recv(int socket, void *buffer, size_t length, int flags);
+
+ssize_t recvfrom(int socket, void *restrict buffer, size_t length, int flags, struct sockaddr *restrict address, socklen_t *restrict address_len);
 

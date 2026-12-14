@@ -2,3 +2,4 @@ toolchain/
 *.o
 specs
 *.a
+*~
