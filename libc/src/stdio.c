@@ -52,6 +52,11 @@ FILE *fopen(const char *restrict path, const char *restrict mode)
    return outfile;
 }
 
+int fileno(FILE *stream)
+{
+   return stream->_file;
+}
+
 size_t fread(void *restrict buffer, size_t size, size_t n, FILE *restrict stream)
 {
    return read(stream->_file,buffer,size * n);

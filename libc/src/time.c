@@ -132,3 +132,18 @@ struct tm *gmtime(const time_t *timep)
    __secs_to_tm(*timep, &tm_out);
    return &tm_out;
 }
+
+int clock_getres(clockid_t clockid, struct timespec *_Nullable res)
+{
+
+}
+
+int clock_gettime(clockid_t clockid, struct timespec *tp)
+{
+
+}
+
+int clock_settime(clockid_t clockid, const struct timespec *tp)
+{
+   
+}

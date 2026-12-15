@@ -138,6 +138,22 @@ enum __socket_type
 #define SOCK_NONBLOCK SOCK_NONBLOCK
 };
 
+#define SOL_SOCKET 1
+#define SO_DEBUG 1
+#define SO_ACCEPTCONN 30
+#define SO_BROADCAST 6
+#define SO_DONTROUTE 5
+#define SO_ERROR 4
+#define SO_KEEPALIVE 9
+#define SO_LINGER 13
+#define SO_OOBINLINE 10
+#define SO_RCVBUF 8
+#define SO_RCVLOWAT 18
+#define SO_REUSEADDR 2
+#define SO_SNDBUF 7
+#define SO_SNDLOWAT 19
+#define SO_TYPE 3
+
 int socket(int domain, int type, int protocol);
 
 int setsockopt(int socket, int level, int option_name, const void *option_value, socklen_t option_len);

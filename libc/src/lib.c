@@ -93,33 +93,6 @@ int waitpid(int pid, int *status, int options)
    return do_syscall(SYSCALL_WAITPID, &waitpidcall);
 }
 
-void *malloc(size_t size)
-{
-   void *retp;
-   struct {void **retp; int size;} malloccall = {.retp = &retp, .size = size};
-   do_syscall(SYSCALL_MALLOC, &malloccall);
-   return retp;
-}
-
-void *realloc(void *p, size_t size)
-{
-   void *newbuff = 0;
-   if(size != 0)
-   {
-      newbuff = malloc(size);
-   }
-   if(newbuff && p)
-   {
-      memcpy(newbuff,p,size);
-   }
-   return newbuff;
-}
-
-void free(void *ptr)
-{
-   do_syscall(SYSCALL_FREE,ptr);
-}
-
 __attribute((weak)) void event_handler(int event, void *arg)
 {
    (void) event;
