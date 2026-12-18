@@ -30,26 +30,27 @@ void *malloc(size_t size)
 
 void *realloc(void *p, size_t size)
 {
-   void *newbuff = 0;
-   if(size != 0)
-   {
-      newbuff = malloc(size);
-   }
-   if(newbuff && p)
-   {
-      memcpy(newbuff,p,size);
-   }
-   return newbuff;
+   void *retp;
+   struct {void **retp; void *oldptr; size_t size;} realloc_call =
+      {.retp = &retp, .oldptr = p, .size = size};
+   do_syscall(SYSCALL_REALLOC, &realloc_call);
+   return retp;
 }
 
 void *calloc(size_t n, size_t size)
 {
    int malloc_size = n * size;
    void *buffer = malloc(malloc_size);
-   return memset(buffer, 0, malloc_size);
+   if(buffer)
+   {
+      memset(buffer, 0, malloc_size);
+   }
+   return buffer;
 }
 
 void free(void *ptr)
 {
    do_syscall(SYSCALL_FREE,ptr);
 }
+
+

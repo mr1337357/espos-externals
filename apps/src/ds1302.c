@@ -93,7 +93,7 @@ void write_byte(uint8_t byte)
 uint8_t read_byte()
 {
    int i;
-   uint8_t byte;
+   uint8_t byte = 0;
    gpio_set_mode(datfd,GPIO_MODE_INPUT);
    for(i=0;i<8;i++)
    {
@@ -109,7 +109,6 @@ uint8_t read_byte()
 
 uint8_t bcd2int(uint8_t bcd)
 {
-   return bcd;
    uint8_t out = 10 * (bcd>>4) | (bcd&0x0F);
    return out;
 }

@@ -27,6 +27,7 @@
 #define SYSCALL_BIND 23
 #define SYSCALL_LISTEN 24
 #define SYSCALL_ACCEPT 25
+#define SYSCALL_REALLOC 26
 
 extern int (*do_syscall)(int callnum, void *arg);
 
