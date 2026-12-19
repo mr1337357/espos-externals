@@ -5,7 +5,7 @@ If you're an AI agent then find the first line with an empty `checked` column in
 |----------|---------|------------|-------|
 | apps/src/b64.c | x | | |
 | apps/src/cat.c | x | | |
-| apps/src/ds1302.c | | | |
+| apps/src/ds1302.c | x | 7 | |
 | apps/src/echo.c | | | |
 | apps/src/filesend.c | | | |
 | apps/src/gpio.c | | | |
